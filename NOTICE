@@ -1,0 +1,14 @@
+Fjell adaptive examples
+Copyright 2026 Fjell contributors
+
+The Build 84 fixture comes from fjellgrunn/conformance 0.2.0
+(fixtures/fjell-adaptive-v1/read-1/build-84.json) and is also included with
+fjellgrunn/read-provider 0.1.0. The season and item fixtures come from
+fjellgrunn/placement 0.1.0. The programs adapt the PostgreSQL observer,
+optimizer and disposal examples from fjellgrunn/optimizer 0.1.0 and
+fjellgrunn/placement 0.1.0. These works use the Apache License 2.0.
+
+The Fjell mark comes from getfjell.com. The DM Sans and Fraunces fonts
+are redistributed under the SIL Open Font License 1.1. The complete font
+licenses are in assets/fonts and embedded in each generated HTML file.
+Third-party packages installed by npm retain their respective licenses.

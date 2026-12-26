@@ -1,0 +1,44 @@
+{
+  "name": "fjell-adaptive-examples",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1197.0",
+    "@fjell/lib": "5.0.4",
+    "@fjell/lib-sequelize": "5.3.0",
+    "@fjell/optimizer": "https://codeload.github.com/fjellgrunn/optimizer/tar.gz/8f287002794b4972cb4db136315d9a2488ffebbd",
+    "@fjell/placement": "https://codeload.github.com/fjellgrunn/placement/tar.gz/b46f31f3f8f1b339994b78342e67d82c2fd1424f",
+    "@fjell/read-provider": "https://codeload.github.com/fjellgrunn/read-provider/tar.gz/555472e3fe95b4f71dab02a5a5dfe075641da317",
+    "pg": "8.23.1",
+    "sequelize": "6.37.8"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs && node scripts/build.mjs --check",
+    "build": "node scripts/build.mjs",
+    "builds": "node programs/builds.mjs",
+    "plan": "node programs/plan.mjs",
+    "observe": "bash scripts/lab.sh observe",
+    "archive": "bash scripts/lab.sh archive",
+    "lab": "bash scripts/lab.sh all",
+    "start": "node scripts/serve.mjs",
+    "lint": "prettier --check programs web tests/*.mjs scripts/*.mjs"
+  },
+  "overrides": {
+    "sequelize": {
+      "uuid": "11.1.1"
+    }
+  },
+  "description": "Three applications and four quickstarts for Fjell reads, query planning and storage",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fjellgrunn/example-adaptive.git"
+  },
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "devDependencies": {
+    "prettier": "3.8.1"
+  }
+}

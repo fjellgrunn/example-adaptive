@@ -1,0 +1,134 @@
+{
+  "revision": 1,
+  "phases": [
+    "sql",
+    "copying",
+    "copied",
+    "verified",
+    "cold",
+    "sql"
+  ],
+  "players": [
+    {
+      "name": "Mina Solberg",
+      "key": {
+        "kt": "registration",
+        "pk": 0,
+        "loc": [
+          {
+            "kt": "season",
+            "lk": "2026"
+          },
+          {
+            "kt": "team",
+            "lk": "harbor"
+          }
+        ]
+      },
+      "fields": {
+        "shirt": 7,
+        "position": "Forward"
+      },
+      "steps": [
+        {
+          "mode": "before",
+          "kind": "sql",
+          "bytes": 0
+        },
+        {
+          "mode": "roster",
+          "kind": "range",
+          "bytes": 182
+        },
+        {
+          "mode": "warm",
+          "kind": "hit",
+          "bytes": 0
+        },
+        {
+          "mode": "full",
+          "kind": "range",
+          "bytes": 75441
+        },
+        {
+          "mode": "evicted",
+          "kind": "range",
+          "bytes": 182
+        },
+        {
+          "mode": "outage",
+          "kind": "fallback",
+          "bytes": 0
+        },
+        {
+          "mode": "restored",
+          "kind": "sql",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "name": "Jon Dahl",
+      "key": {
+        "kt": "registration",
+        "pk": 1,
+        "loc": [
+          {
+            "kt": "season",
+            "lk": "2026"
+          },
+          {
+            "kt": "team",
+            "lk": "harbor"
+          }
+        ]
+      },
+      "fields": {
+        "shirt": 1,
+        "position": "Keeper"
+      },
+      "steps": [
+        {
+          "mode": "before",
+          "kind": "sql",
+          "bytes": 0
+        },
+        {
+          "mode": "roster",
+          "kind": "range",
+          "bytes": 181
+        },
+        {
+          "mode": "warm",
+          "kind": "hit",
+          "bytes": 0
+        },
+        {
+          "mode": "full",
+          "kind": "range",
+          "bytes": 465
+        },
+        {
+          "mode": "evicted",
+          "kind": "range",
+          "bytes": 181
+        },
+        {
+          "mode": "outage",
+          "kind": "fallback",
+          "bytes": 0
+        },
+        {
+          "mode": "restored",
+          "kind": "sql",
+          "bytes": 0
+        }
+      ]
+    }
+  ],
+  "traffic": {
+    "upload": 77746,
+    "verification": 155492,
+    "range": 76632
+  }
+}
