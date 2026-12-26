@@ -1,0 +1,65 @@
+{
+  "format": "fjell.agent/1",
+  "id": "example-adaptive",
+  "title": "Adaptive examples",
+  "role": "example-adaptive",
+  "language": "typescript",
+  "distribution": {
+    "name": "fjell-adaptive-examples",
+    "channel": "example",
+    "version": "0.1.0",
+    "entry": "AGENTS.md"
+  },
+  "decision": {
+    "when": "Choose this Node.js lab to reproduce an exact owner read, a scoped PostgreSQL observation, a dry-run decision or a retained-copy rollback.",
+    "skip": "Skip the storage exercise when a replay is sufficient or a local Docker engine is unavailable.",
+    "boundary": "Browser results are synthetic replays. Costs are simulated for the planner and measured for the local object fixture."
+  },
+  "integration": {
+    "surface": [
+      "programs/builds.mjs",
+      "programs/observe.mjs",
+      "programs/plan.mjs",
+      "programs/archive.mjs"
+    ],
+    "approach": "Run one pinned example, compare its original answer and its negative case, then inspect the matching standalone page.",
+    "discovery": "Start at README.md and the source checkout containing package-lock.json."
+  },
+  "exercise": {
+    "task": "Run the short, repeat and wrong-order query scenarios on the locked consumer.",
+    "accept": "The short forecast abstains, the repeated forecast recommends a narrow index and all generations remain zero.",
+    "reject": "The wrong order must trigger a parity abort before costs can select a candidate.",
+    "report": "Give the Node.js version, command, scenario, action, evidence source and any missing driver."
+  },
+  "evidence": {
+    "repository": "https://github.com/fjellgrunn/example-adaptive",
+    "revision": "245b3876de53e565aeb241efc969a72c0f252eb2",
+    "referenceVersion": "0.1.0",
+    "path": "tests/examples.test.mjs",
+    "sha256": "dacd84ea5abdb84c6d234f0b307e1d6556c72023c3579370602416ef5020265a",
+    "url": "https://github.com/fjellgrunn/example-adaptive/blob/245b3876de53e565aeb241efc969a72c0f252eb2/tests/examples.test.mjs",
+    "requirements": "Node.js 22.14+ or 24 with npm. Bash, curl and a local Docker engine are required only for the two database exercises.",
+    "sourceCommands": [
+      "npm ci --ignore-scripts",
+      "npm test"
+    ]
+  },
+  "related": [
+    "read-provider",
+    "lib-sequelize",
+    "optimizer",
+    "placement"
+  ],
+  "reading": {
+    "integration": "agent/use.md",
+    "test": "agent/verify.md",
+    "workflow": "agent/SKILL.md",
+    "api": "agent/api.md"
+  },
+  "permissions": {
+    "instructions": "advisory",
+    "externalWrites": false,
+    "productionData": false,
+    "exampleData": "synthetic"
+  }
+}
