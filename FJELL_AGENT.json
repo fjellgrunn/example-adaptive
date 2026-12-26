@@ -33,12 +33,12 @@
   },
   "evidence": {
     "repository": "https://github.com/fjellgrunn/example-adaptive",
-    "revision": "245b3876de53e565aeb241efc969a72c0f252eb2",
+    "revision": "241bad388b6db024bc3ecf3c546838d606039401",
     "referenceVersion": "0.1.0",
     "path": "tests/examples.test.mjs",
-    "sha256": "dacd84ea5abdb84c6d234f0b307e1d6556c72023c3579370602416ef5020265a",
-    "url": "https://github.com/fjellgrunn/example-adaptive/blob/245b3876de53e565aeb241efc969a72c0f252eb2/tests/examples.test.mjs",
-    "requirements": "Node.js 22.14+ or 24 with npm. Bash, curl and a local Docker engine are required only for the two database exercises.",
+    "sha256": "80e55d7957551fb49e698372ca2b392c0ab62aaac43263de03daeea1fd0bb92e",
+    "url": "https://github.com/fjellgrunn/example-adaptive/blob/241bad388b6db024bc3ecf3c546838d606039401/tests/examples.test.mjs",
+    "requirements": "Node.js 22.14+ or 24 with npm 10 or 11. Bash, curl and local Docker Engine 28+ are required only for the two database exercises.",
     "sourceCommands": [
       "npm ci --ignore-scripts",
       "npm test"
