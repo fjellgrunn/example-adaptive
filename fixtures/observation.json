@@ -1,0 +1,41 @@
+{
+  "reads": 8,
+  "shape": {
+    "model": "finish",
+    "operation": "all",
+    "predicates": [
+      {
+        "field": "elapsed",
+        "operator": "gte"
+      },
+      {
+        "field": "teamId",
+        "operator": "eq"
+      }
+    ],
+    "projection": [
+      "createdAt",
+      "elapsed",
+      "id",
+      "label",
+      "teamId",
+      "updatedAt"
+    ],
+    "order": [
+      {
+        "field": "elapsed",
+        "direction": "ASC"
+      }
+    ],
+    "parents": [
+      "team"
+    ],
+    "pagination": {
+      "limited": true,
+      "offset": false
+    },
+    "bytes": 118,
+    "cardinality": 2,
+    "total": 4
+  }
+}
