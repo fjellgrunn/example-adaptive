@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Should we build an index for the fastest finishers? Change the workload and check the decision.">
+<meta name="description" content="Should we build an index for the fastest qualifying finishers? Change the workload and check the decision.">
 <meta name="referrer" content="no-referrer">
 <title>Query bench · Fjell field labs</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22none%22%3E%0A%3Ctitle%3EFjell%3C%2Ftitle%3E%0A%3Cpath%20fill%3D%22%230c3636%22%20d%3D%22M0%200h120v120H0z%22%2F%3E%0A%3Ccircle%20cx%3D%2282%22%20cy%3D%2231%22%20r%3D%2213%22%20fill%3D%22%23ffb840%22%2F%3E%0A%3Cpath%20fill%3D%22%23fff7df%22%20d%3D%22m10%2077%2040-56%2027%2037%2011-15%2023%2034H96l-8-13-11%2015-27-37-25%2035z%22%2F%3E%0A%3Cpath%20fill%3D%22%2375d1b6%22%20d%3D%22m34%2077%2016-23%209%2012-8%2011zm-8%209h66L82%2096H36z%22%2F%3E%0A%3C%2Fsvg%3E%0A">
@@ -776,7 +776,7 @@ footer {
 <main id="main">
  <div class="intro">
   <div><p class="overline">Field lab 02 / Observer + optimizer</p>
-  <h1>Query bench</h1><p class="lead">Should we build an index for the fastest finishers? Change the workload and check the decision.</p></div>
+  <h1>Query bench</h1><p class="lead">Should we build an index for the fastest qualifying finishers? Change the workload and check the decision.</p></div>
   <a class="launch" href="https://getfjell.com/example-adaptive.html#plan">Open QuickStart <span class="out" aria-hidden="true">→</span></a>
  </div>
  <noscript><p>Static example. Enable JavaScript to select another step, or use the commands below to run the full lab.</p><style>.timeline,.turn,.choice{display:none}</style></noscript>
@@ -821,7 +821,7 @@ footer {
     <p class="foot">Simulated timings · generation 0</p>
    </section>
   </div>
-  <p class="note">Each team has four finishers. The query returns the fastest two. The observer supplies a real query shape. All comparison times are teaching data. No index is applied.</p></div>
+  <p class="note">Four of five times qualify on each team. The query returns the fastest two at or above 300 seconds. The observer supplies a real query shape. All comparison times are teaching data. No index is applied.</p></div>
  <div id="live" class="sr" role="status"></div>
  <details><summary>Decision or observation · JSON</summary><pre id="json">{
   &quot;scenario&quot;: &quot;repeat&quot;,
@@ -867,13 +867,13 @@ footer {
 }</pre></details>
  <details><summary>Run this example locally</summary>
   <p>Switch to Read shape for the captured PostgreSQL query. Compare Short horizon with Repeat reads. Try Wrong order to see why matching rows alone are insufficient.</p>
-  <p>Use Git, Node.js 22.14+ or 24 and npm. The database exercises also require Bash and a local Docker engine.</p>
+  <p>Use Git, Node.js 22.14+ or 24 and npm 10 or 11. The database exercises also require Bash, curl and local Docker Engine 28+.</p>
   <pre>git clone --branch v0.1.0 --depth 1 https://github.com/fjellgrunn/example-adaptive.git
 cd example-adaptive
 npm ci --ignore-scripts
 npm run plan
 npm run plan -- wrong
-# Start a local Docker engine for the PostgreSQL capture
+# Start local Docker Engine 28+ for the PostgreSQL capture
 npm run observe</pre>
   <p><a href="https://github.com/fjellgrunn/example-adaptive/tree/v0.1.0/docs">All four guides on GitHub</a> · <a href="https://getfjell.com/example-adaptive.html#observe">Observe a read</a></p>
  </details>
@@ -1159,7 +1159,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p class="foot">${view ? 'Recorded from PostgreSQL · opt-in' : 'Simulated timings'} · generation ${generation}</p>
    </section>
   </div>
-  <p class="note">Each team has four finishers. The query returns the fastest two. The observer supplies a real query shape. All comparison times are teaching data. No index is applied.</p>`,
+  <p class="note">Four of five times qualify on each team. The query returns the fastest two at or above 300 seconds. The observer supplies a real query shape. All comparison times are teaching data. No index is applied.</p>`,
       };
     },
   };

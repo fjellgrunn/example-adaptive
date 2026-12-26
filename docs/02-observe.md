@@ -2,7 +2,7 @@
 
 **About 5 minutes after image download.** A results page shows the fastest two finishers on a team. Capture the query shape without changing their order or retaining names and filter values.
 
-[Open Query bench](https://getfjell.com/adaptive/queries/index.html) and choose **Read shape** for the recorded result. To reproduce it, use the [Node.js setup](../README.md#run-the-programs), Bash, curl and local Docker. No database account is required.
+[Open Query bench](https://getfjell.com/adaptive/queries/index.html) and choose **Read shape** for the recorded result. To reproduce it, use the [Node.js setup](../README.md#run-the-programs), Bash, curl and local Docker Engine 28+. No database account is required.
 
 ## 1. Compare the same page twice
 
@@ -10,7 +10,7 @@
 npm run observe
 ```
 
-[The program](../programs/observe.mjs) creates a disposable PostgreSQL database with 16 fictional teams and four finishers per team. It reads authorized teams 0–7 once normally and once inside a private observer. The check compares the complete serialized responses and independently checks who finished first and second.
+[The program](../programs/observe.mjs) creates a disposable PostgreSQL database with 16 fictional teams and five finishers per team. One time per team falls below the 300-second threshold. Four qualify. Dropping the filter changes both the total and who comes first. It reads authorized teams 0–7 once normally and once inside a private observer. The check compares the complete serialized responses and independently checks who finished first and second.
 
 On team 0, expect IDs **32 then 16**. This catches an accidental sort by insertion ID. Times are unique within each team. For a different dataset with ties, verify stable ordering with your adapter before paging. The 5.3.0 example uses one explicit sort field.
 
@@ -39,7 +39,7 @@ The executable wraps all eight reads before stopping. Each calls `operations.all
 | Parent and page | `team`, limited, no offset, 2 of 4 records |
 | Bytes | 118 estimated scalar payload bytes for this fixture |
 
-The byte estimate excludes transport overhead. [The saved observation](../fixtures/observation.json) keeps one normalized shape and a count. The demo discards per-request identifiers and variable timings before saving that fixture. Even field names can be sensitive. Review what your own application permits.
+The byte estimate excludes transport overhead. [The saved observation](../fixtures/observation.json) keeps one normalized shape and a count. The demo checks every event against an explicit list of permitted fields, operators and nested values. It rejects unknown data before printing or recording a shape. Per-request identifiers and variable timings stay out of the saved fixture. Even field names can be sensitive. Review what your own application permits.
 
 ## 3. Check the two off switches
 

@@ -4,7 +4,7 @@ Start at the [four QuickStarts](../README.md). These are synthetic Node.js appli
 
 ## Verify a checkout
 
-From the project root with Node.js 22.14+ or 24 and npm, run the following. The final command also needs Bash, curl, and a running local Docker engine.
+From the project root with Node.js 22.14+ or 24 and npm 10 or 11, run the following. The final command also needs Bash, curl, and local Docker Engine 28+.
 
 ```sh
 npm ci --ignore-scripts
@@ -14,13 +14,15 @@ npm test
 npm run lab
 ```
 
+Use the npm 10 or 11 CLI for this lockfile. npm 12 can reject direct GitHub archive dependencies under its default install policy. On a supported Node.js version you can run `npx --yes npm@11.21.3 ci --ignore-scripts` for this project. No global configuration change is needed.
+
 `npm test` checks the CLI results and all 52 combinations of browser settings. It regenerates the pages in memory and compares them with the checked files. `npm run lab` checks the live observation and placement outputs against the stored examples. A new failure should be investigated before updating any capture.
 
 | Failure | What to check |
 | --- | --- |
 | Missing packages | Use the committed lockfile, a supported Node version, and network access to npm and codeload.github.com. |
 | Local HTML blocked | Run `npm start` in the source checkout. Open `http://127.0.0.1:4173/` and use Ctrl+C to stop. The server only serves the three HTML apps. |
-| Docker engine unavailable | Start a local engine, confirm `docker info` works and check that the active context uses a local socket. The app refuses remote endpoints. |
+| Docker engine unavailable | Start Docker Engine 28+ for loopback isolation, confirm `docker info` works and check that the active context uses a local socket. The app refuses remote endpoints. |
 | Image pull fails | Verify access to Docker Hub and support for the two digests in [lab.sh](../scripts/lab.sh). The tested platform is Linux amd64. The browser replay needs no images. |
 | Services time out | Confirm loopback port publishing works. Each run allocates random ports and fresh containers. Allow the object server time to stop. |
 | Observation differs | Compare order, pagination, parent and projection against [the capture](../fixtures/observation.json). Use a distinct elapsed value for every finisher on a team. |

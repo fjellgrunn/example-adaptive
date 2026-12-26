@@ -44,9 +44,9 @@ const pages = [
     title: 'Query bench',
     topic: 'Observer + optimizer',
     question:
-      'Should we build an index for the fastest finishers? Change the workload and check the decision.',
+      'Should we build an index for the fastest qualifying finishers? Change the workload and check the decision.',
     commands:
-      'npm run plan\nnpm run plan -- wrong\n# Start a local Docker engine for the PostgreSQL capture\nnpm run observe',
+      'npm run plan\nnpm run plan -- wrong\n# Start local Docker Engine 28+ for the PostgreSQL capture\nnpm run observe',
     help: 'Switch to Read shape for the captured PostgreSQL query. Compare Short horizon with Repeat reads. Try Wrong order to see why matching rows alone are insufficient.',
     detail: 'Decision or observation',
     factory: queryBench,
@@ -60,7 +60,7 @@ const pages = [
     topic: 'Placement',
     question:
       'How much of a past season do you need to read? Follow a registration from SQL to object storage and back.',
-    commands: '# Start a local Docker engine for PostgreSQL and SeaweedFS\nnpm run archive',
+    commands: '# Start local Docker Engine 28+ for PostgreSQL and SeaweedFS\nnpm run archive',
     help: 'Try Read again, then Full record. Switch players to see how the size of the notes changes a full read. Try Outage and Roll back to check the revision.',
     detail: 'Read and transfer costs',
     factory: seasonArchive,
@@ -123,7 +123,7 @@ for (const [index, page] of pages.entries()) {
  <details><summary>${detail} · JSON</summary><pre id="json">${escape(JSON.stringify(initial.details, null, 2))}</pre></details>
  <details><summary>Run this example locally</summary>
   <p>${escape(help)}</p>
-  <p>Use Git, Node.js 22.14+ or 24 and npm. The database exercises also require Bash and a local Docker engine.</p>
+  <p>Use Git, Node.js 22.14+ or 24 and npm 10 or 11. The database exercises also require Bash, curl and local Docker Engine 28+.</p>
   <pre>git clone --branch v0.1.0 --depth 1 ${repo}.git
 cd example-adaptive
 npm ci --ignore-scripts

@@ -1,9 +1,10 @@
-// Four finishers for each of 16 fictional teams. Within each team, elapsed
+// Five finishers per team. The fifth is below the 300-second eligibility
+// threshold. A missing filter must change both order and total. Elapsed
 // times are unique and deliberately ordered differently from insertion IDs.
-export const race = Array.from({ length: 64 }, (_, id) => ({
+export const race = Array.from({ length: 80 }, (_, id) => ({
   id,
   teamId: id % 16,
-  elapsed: 330 + 40 * [2, 1, 0, 3][Math.floor(id / 16)] + (id % 16),
+  elapsed: [410, 370, 330, 450, 260][Math.floor(id / 16)] + (id % 16),
   label: 'private-finisher-' + String(id).padStart(2, '0'),
 }));
 export function expectedPage(team) {

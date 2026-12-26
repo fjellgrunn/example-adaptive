@@ -12,6 +12,12 @@ command -v docker >/dev/null || { echo 'Start a local Docker engine first.' >&2;
 endpoint=${DOCKER_HOST:-$(docker context inspect --format '{{.Endpoints.docker.Host}}')}
 [[ -z "${DOCKER_CONTEXT:-}" ]] || endpoint=$(docker context inspect "$DOCKER_CONTEXT" --format '{{.Endpoints.docker.Host}}')
 case "$endpoint" in unix://*|npipe://*) ;; *) echo 'Use a local Docker socket.' >&2; exit 1;; esac
+# Engines before 28 may expose ports published to localhost on the same L2 network.
+version=$(docker version --format '{{.Server.Version}}')
+if [[ ! "$version" =~ ^([1-9][0-9]{0,2})[.] ]] || (( BASH_REMATCH[1] < 28 )); then
+  echo 'Use Docker Engine 28 or newer for loopback port isolation.' >&2
+  exit 1
+fi
 pg=
 s3=
 cleanup() {

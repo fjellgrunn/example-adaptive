@@ -9,11 +9,11 @@ Three runnable apps let you test four questions about a read. Each has a self-co
 | Will the index pay for itself? | [Query bench](https://getfjell.com/adaptive/queries/index.html) | [3 · Compare plans](docs/03-plan.md) | `npm run plan` |
 | What did I fetch from the archive? | [Season archive](https://getfjell.com/adaptive/archive/index.html) | [4 · Move a season and roll back](docs/04-archive.md) | `npm run archive` |
 
-**Start without an install.** [Download the offline apps](https://github.com/fjellgrunn/example-adaptive/releases/download/v0.1.0/fjell-adaptive-apps-0.1.0.zip), extract the whole folder and open `apps/builds/index.html`. Buttons replay checked results. The browser makes no calls to a data service. Each page includes the evidence and the commands that generated it.
+**Start without an install.** [Download the offline apps](https://github.com/fjellgrunn/example-adaptive/releases/download/v0.1.0/fjell-adaptive-apps-0.1.0.zip), extract the whole folder and open `QuickStarts.html`. You can also launch `apps/builds/index.html` directly. Buttons replay checked results. The browser makes no calls to a data service. Each page includes the evidence and the commands that generated it.
 
 ## Run the programs
 
-Use Git, Node.js 22.14+ or 24 and npm. A first install needs access to npm and GitHub. If you already extracted the [source ZIP](https://github.com/fjellgrunn/example-adaptive/releases/download/v0.1.0/fjell-example-adaptive-0.1.0.zip), start at `npm ci` from its root.
+Use Git, Node.js 22.14+ or 24 and npm 10 or 11. Check with `npm --version`. npm 12 can reject the pinned GitHub archive dependencies. [See installation notes](docs/playbooks.md#verify-a-checkout) if you have npm 12. A first install needs access to npm and GitHub. If you already extracted the [source ZIP](https://github.com/fjellgrunn/example-adaptive/releases/download/v0.1.0/fjell-example-adaptive-0.1.0.zip), start at `npm ci` from its root.
 
 ```sh
 git clone --branch v0.1.0 --depth 1 https://github.com/fjellgrunn/example-adaptive.git
@@ -28,7 +28,7 @@ To serve the browser examples locally, run `npm start` and open [the loopback se
 
 ## Add the two database exercises
 
-Use Bash, curl and a running local Docker engine. The tested setup uses Linux amd64. The scripts start disposable PostgreSQL 16 and, for the archive only, a versioned SeaweedFS S3 endpoint. They choose random loopback ports, use synthetic data, mount no host data and stop their own containers on exit. No cloud account or database URL is needed.
+Use Bash, curl and local Docker Engine 28+. The tested setup uses Linux amd64. The scripts start disposable PostgreSQL 16 and, for the archive only, a versioned SeaweedFS S3 endpoint. They choose random loopback ports, use synthetic data, mount no host data and stop their own containers on exit. No cloud account or database URL is needed.
 
 ```sh
 npm run observe

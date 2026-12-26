@@ -1,6 +1,6 @@
 # 3 · Decide whether to build an index
 
-**About 4 minutes.** A race organizer wants to show the two fastest finishers per team. Use the same query shape to find out when an index earns back its cost and when the planner must decline it.
+**About 4 minutes.** A race organizer wants to show the two fastest qualifying finishers per team. Four of five meet the 300-second minimum on each team. Use the same query shape to find out when an index earns back its cost and when the planner must decline it.
 
 [Open Query bench](https://getfjell.com/adaptive/queries/index.html) or use the [Node.js setup](../README.md#run-the-programs). This exercise works without Docker. It uses a [recorded PostgreSQL shape](../fixtures/observation.json), a real dry-run optimizer and deliberately simulated trial times. No index is created.
 

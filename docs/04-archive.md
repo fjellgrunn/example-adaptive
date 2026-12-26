@@ -2,7 +2,7 @@
 
 **About 5 minutes after image download.** A coach opens an old roster. How much data must travel from object storage for a shirt number? What happens when the coach opens the notes?
 
-[Open Season archive](https://getfjell.com/adaptive/archive/index.html) for a replay. To run [the program](../programs/archive.mjs), use the [Node.js setup](../README.md#run-the-programs), Bash, curl and local Docker. The script creates a disposable PostgreSQL database and a versioned SeaweedFS bucket. No cloud credentials are needed.
+[Open Season archive](https://getfjell.com/adaptive/archive/index.html) for a replay. To run [the program](../programs/archive.mjs), use the [Node.js setup](../README.md#run-the-programs), Bash, curl and local Docker Engine 28+. The script creates a disposable PostgreSQL database and a versioned SeaweedFS bucket. No cloud credentials are needed.
 
 ## 1. Keep the identity fixed
 

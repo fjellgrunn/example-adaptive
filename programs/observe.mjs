@@ -8,6 +8,7 @@ import {
   createSequelizeLibrary,
 } from '@fjell/lib-sequelize';
 import { DataTypes, Sequelize } from 'sequelize';
+import { publicShape } from './observation.mjs';
 import { race, expectedPage } from './race.mjs';
 import { capture, database } from './lab.mjs';
 
@@ -75,15 +76,16 @@ try {
   }
   assert.equal(observer.snapshot().enabled, false);
   assert.deepEqual(observer.snapshot().events, []);
-  assert.doesNotMatch(JSON.stringify(events), /private-finisher|postgres:|"value":|2026-04-01/);
-  const shapeOf = ({ request, sequence, latencyMs, ...shape }) => shape;
-  const shape = shapeOf(events[0]);
-  assert.deepEqual(shape.order, [{ field: 'elapsed', direction: 'ASC' }]);
-  for (const [i, event] of events.entries()) {
-    assert.equal(event.request, i + 1);
-    assert.equal(event.sequence, 1);
-    assert.deepEqual(shapeOf(event), shape);
-  }
+  const shapes = events.map((event, i) => publicShape(event, i + 1));
+  const shape = shapes[0];
+  for (const other of shapes) assert.deepEqual(other, shape);
+  const { decide } = await import('./plan.mjs');
+  const { trace, proposal } = await decide('repeat', events, scope);
+  assert.equal(trace.action, 'recommend');
+  assert.equal(proposal?.kind, 'narrow');
+  assert.equal(trace.generation, 0);
+  // Both normal and recording runs validate the entire observation first.
+  await capture('observation', { reads: events.length, shape });
   console.log(
     events.length +
       ' observed reads · ordered pages match · ' +
@@ -94,10 +96,6 @@ try {
   );
   console.log('Other scope · no events. After stop · no retained events.');
   console.log(JSON.stringify(shape, null, 2));
-  await capture('observation', { reads: events.length, shape });
-  const { decide } = await import('./plan.mjs');
-  const { trace, proposal } = await decide('repeat', events, scope);
-  assert.equal(proposal?.kind, 'narrow', JSON.stringify(trace));
   console.log(
     'Observed inputs + simulated holdouts · ' +
       trace.action +

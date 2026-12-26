@@ -82,7 +82,15 @@ test('The two fastest finishers differ from the natural insertion order', () => 
       page.map((x) => x.elapsed),
       [330 + i, 370 + i],
     );
-    assert.equal(new Set(race.filter((r) => r.teamId === i).map((r) => r.elapsed)).size, 4);
+    const team = race.filter((r) => r.teamId === i);
+    assert.equal(new Set(team.map((r) => r.elapsed)).size, 5);
+    assert.equal(team.filter((r) => r.elapsed >= 300).length, 4);
+    const unfiltered = team.sort((a, b) => a.elapsed - b.elapsed).slice(0, 2);
+    assert(unfiltered[0].elapsed < 300);
+    assert.notDeepEqual(
+      unfiltered.map((r) => r.id),
+      page.map((r) => r.id),
+    );
   }
   assert.doesNotMatch(JSON.stringify(observed), /2026-|private-finisher|value"|postgres:/);
   assert.deepEqual(observed.shape.order, [{ field: 'elapsed', direction: 'ASC' }]);

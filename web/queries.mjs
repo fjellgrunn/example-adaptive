@@ -71,7 +71,7 @@ export function queryBench(data, { escape, select, timeline, turn, number }) {
     <p class="foot">${view ? 'Recorded from PostgreSQL · opt-in' : 'Simulated timings'} · generation ${generation}</p>
    </section>
   </div>
-  <p class="note">Each team has four finishers. The query returns the fastest two. The observer supplies a real query shape. All comparison times are teaching data. No index is applied.</p>`,
+  <p class="note">Four of five times qualify on each team. The query returns the fastest two at or above 300 seconds. The observer supplies a real query shape. All comparison times are teaching data. No index is applied.</p>`,
       };
     },
   };
