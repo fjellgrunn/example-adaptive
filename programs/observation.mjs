@@ -35,3 +35,15 @@ export function publicShape(event, request) {
   if (!isDeepStrictEqual(event, { ...allowed, request, sequence: 1, latencyMs })) reject();
   return allowed;
 }
+
+// A failed purge is a diagnostic boundary too. Never include an event,
+// snapshot or value from an unexpected field in the error.
+export function verifyEmpty(snapshot, stopped = false) {
+  if (
+    !Array.isArray(snapshot?.events) ||
+    snapshot.events.length !== 0 ||
+    (stopped && snapshot.enabled !== false)
+  ) {
+    throw new Error('Expected an empty observer');
+  }
+}

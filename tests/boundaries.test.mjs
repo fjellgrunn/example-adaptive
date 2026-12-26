@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
+import { inspect } from 'node:util';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { publicShape } from '../programs/observation.mjs';
+import { publicShape, verifyEmpty } from '../programs/observation.mjs';
 import { train } from '../programs/plan.mjs';
 import observed from '../fixtures/observation.json' with { type: 'json' };
 
@@ -98,5 +99,27 @@ esac
     }
   } finally {
     await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('A failed purge reports neither retained events nor unknown values', () => {
+  const marker = 'unexpected-test-payload-8315';
+  verifyEmpty({ events: [], enabled: true });
+  verifyEmpty({ events: [], enabled: false }, true);
+  for (const snapshot of [
+    { events: [{ newField: marker }], enabled: false },
+    { events: [], enabled: true },
+    { events: marker, enabled: false },
+    { events: [], enabled: marker },
+    null,
+  ]) {
+    assert.throws(
+      () => verifyEmpty(snapshot, true),
+      (error) => {
+        assert.equal(error.message, 'Expected an empty observer');
+        assert(!inspect(error, { depth: null }).includes(marker));
+        return true;
+      },
+    );
   }
 });

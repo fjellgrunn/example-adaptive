@@ -8,7 +8,7 @@ import {
   createSequelizeLibrary,
 } from '@fjell/lib-sequelize';
 import { DataTypes, Sequelize } from 'sequelize';
-import { publicShape } from './observation.mjs';
+import { publicShape, verifyEmpty } from './observation.mjs';
 import { race, expectedPage } from './race.mjs';
 import { capture, database } from './lab.mjs';
 
@@ -58,7 +58,7 @@ try {
     const plain = await read(0);
     const masked = await observer.run(Symbol(), () => read(0));
     assert.deepEqual(normalize(masked), normalize(plain));
-    assert.equal(observer.snapshot().events.length, 0);
+    verifyEmpty(observer.snapshot());
     for (let team = 0; team < 8; team++) {
       const expected = await read(team);
       const actual = await observer.run(scope, () => read(team));
@@ -74,8 +74,7 @@ try {
   } finally {
     observer.stop();
   }
-  assert.equal(observer.snapshot().enabled, false);
-  assert.deepEqual(observer.snapshot().events, []);
+  verifyEmpty(observer.snapshot(), true);
   const shapes = events.map((event, i) => publicShape(event, i + 1));
   const shape = shapes[0];
   for (const other of shapes) assert.deepEqual(other, shape);
