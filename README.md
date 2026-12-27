@@ -1,22 +1,24 @@
-# Fjell adaptive examples
+# Fjell query and storage examples
 
-Three runnable apps let you test four questions about a read. Each has a self-contained browser replay and a Node.js program using the released Fjell components. All records are synthetic.
+These four QuickStarts show how to check a cached result against a revision, observe PostgreSQL reads, evaluate an index and read an archived record. The three browser applications replay synthetic results locally. Run the Node.js programs to reproduce them.
 
-| Ask a question | Try the app | Follow a QuickStart | Run it |
+| Operation | Browser application | Guide | Local command |
 | --- | --- | --- | --- |
-| Which failures can I confirm? | [Build 84](https://getfjell.com/adaptive/builds/index.html) | [1 · Read across three owners](docs/01-build-board.md) | `npm run builds` |
-| What did my query do? | [Query bench](https://getfjell.com/adaptive/queries/index.html), then **Read shape** | [2 · Observe PostgreSQL](docs/02-observe.md) | `npm run observe` |
-| Will the index pay for itself? | [Query bench](https://getfjell.com/adaptive/queries/index.html) | [3 · Compare plans](docs/03-plan.md) | `npm run plan` |
-| What did I fetch from the archive? | [Season archive](https://getfjell.com/adaptive/archive/index.html) | [4 · Move a season and roll back](docs/04-archive.md) | `npm run archive` |
+| Check exact revisions | [Build 84](https://getfjell.com/adaptive/builds/index.html) | [1 · Read across three owners](docs/01-build-board.md) | `npm run builds` |
+| Observe a query | [Query bench](https://getfjell.com/adaptive/queries/index.html), then **Read shape** | [2 · Observe PostgreSQL](docs/02-observe.md) | `npm run observe` |
+| Compare query plans | [Query bench](https://getfjell.com/adaptive/queries/index.html) | [3 · Compare plans](docs/03-plan.md) | `npm run plan` |
+| Read a verified range | [Season archive](https://getfjell.com/adaptive/archive/index.html) | [4 · Read an archive and roll back](docs/04-archive.md) | `npm run archive` |
 
-**Start without an install.** [Download the offline apps](https://github.com/fjellgrunn/example-adaptive/releases/download/v0.1.0/fjell-adaptive-apps-0.1.0.zip), extract the whole folder and open `QuickStarts.html`. You can also launch `apps/builds/index.html` directly. Buttons replay checked results. The browser makes no calls to a data service. Each page includes the evidence and the commands that generated it.
+[All four QuickStarts](https://getfjell.com/example-adaptive.html) · [Original 0.1.0 files](https://github.com/fjellgrunn/example-adaptive/releases/tag/v0.1.0)
+
+**Use a browser.** [Download the offline apps](https://github.com/fjellgrunn/example-adaptive/releases/download/docs-2026-12-27/fjell-adaptive-apps-docs-2026-12-27.zip), extract the whole folder and open `QuickStarts.html`. You can also launch `apps/builds/index.html` directly. Buttons replay checked results. The browser makes no calls to a data service. Each page includes the evidence and the commands that generated it.
 
 ## Run the programs
 
-Use Git, Node.js 22.14+ or 24 and npm 10 or 11. Check with `npm --version`. npm 12 can reject the pinned GitHub archive dependencies. [See installation notes](docs/playbooks.md#verify-a-checkout) if you have npm 12. A first install needs access to npm and GitHub. If you already extracted the [source ZIP](https://github.com/fjellgrunn/example-adaptive/releases/download/v0.1.0/fjell-example-adaptive-0.1.0.zip), start at `npm ci` from its root.
+Use Git, Node.js 22.14+ or 24 and npm 10 or 11. Check with `npm --version`. npm 12 can reject the pinned GitHub archive dependencies. [See installation notes](docs/playbooks.md#verify-a-checkout) if you have npm 12. A first install needs access to npm and GitHub. If you already extracted the [source ZIP](https://github.com/fjellgrunn/example-adaptive/releases/download/docs-2026-12-27/fjell-example-adaptive-docs-2026-12-27.zip), start at `npm ci` from its root.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/fjellgrunn/example-adaptive.git
+git clone --branch docs-2026-12-27 --depth 1 https://github.com/fjellgrunn/example-adaptive.git
 cd example-adaptive
 npm ci --ignore-scripts
 npm run builds

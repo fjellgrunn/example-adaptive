@@ -1,6 +1,6 @@
-# 4 · Move a season and roll back
+# 4 · Read archived records and restore the SQL route
 
-**About 5 minutes after image download.** A coach opens an old roster. How much data must travel from object storage for a shirt number? What happens when the coach opens the notes?
+Compare a projected read with a complete Item read from a versioned object store. Verify the number of bytes fetched, the cached response and recovery through the retained PostgreSQL copy.
 
 [Open Season archive](https://getfjell.com/adaptive/archive/index.html) for a replay. To run [the program](../programs/archive.mjs), use the [Node.js setup](../README.md#run-the-programs), Bash, curl and local Docker Engine 28+. The script creates a disposable PostgreSQL database and a versioned SeaweedFS bucket. No cloud credentials are needed.
 
@@ -10,13 +10,13 @@
 npm run archive
 ```
 
-The sample creates Harbor FC’s 2026 season. Mina’s registration has an integer primary key of **0**. Its nearest parent comes first. The player name comes from a separate authorized directory. The [roster view](../fixtures/season.json) returns only shirt and position as fields.
+The [fixture](../fixtures/season.json) contains registration `0` under season `2026` and team `harbor`. Its key lists the nearest parent first. The `roster` view includes the shirt number and position. The full record also includes notes. Names come from a separate authorized directory.
 
 ```json
 {"kt":"registration","pk":0,"loc":[{"kt":"season","lk":"2026"},{"kt":"team","lk":"harbor"}]}
 ```
 
-The local program creates, copies and verifies the season, then changes the read route. The emitted phases are `sql → copying → copied → verified → cold → sql`. Every transition uses the ticket returned by the preceding operation. PostgreSQL remains the write authority and the example keeps its original SQL copy.
+The program creates, copies and verifies the snapshot before changing where reads are served. The emitted phases are `sql → copying → copied → verified → cold → sql`. Every transition uses the ticket returned by the preceding operation. PostgreSQL remains the write authority and the example keeps its original SQL copy.
 
 ## 2. Compare a view with the full registration
 
@@ -32,7 +32,7 @@ Select **Mina** and click each step. These numbers count object payload bytes re
 | Outage | 0 | Retained SQL copy after a second eviction |
 | Roll back | 0 | SQL after restoring the route |
 
-Switch to **Jon** and try **Full record**. His registration has short notes and takes 465 bytes. The size difference comes from the fixture. For the whole season, the move uploaded 77,746 bytes and fetched 155,492 bytes for two verification reads.
+Switch to **Jon** and try **Full record**. The shorter notes reduce the full read to 465 bytes. The size difference comes from the fixture. For the complete snapshot, the move uploaded 77,746 bytes and fetched 155,492 bytes for two verification reads.
 
 ```js
 const roster = await db.view(item.key, 'roster', revision)
@@ -47,6 +47,6 @@ The outage step makes the local object adapter throw. It never changes the host�
 
 The exercise keeps a one-hour retention policy and never requests reclamation. It tests a retained-copy recovery path on SeaweedFS. It cannot establish another provider’s durability, billing or IAM behavior.
 
-The script stops its disposable containers. Repeat the command for a new season. [Troubleshooting and cleanup](playbooks.md)
+The script stops its disposable containers. Repeat the command with fresh records. [Troubleshooting and cleanup](playbooks.md)
 
 [← Compare plans](03-plan.md) · [All four QuickStarts](../README.md)

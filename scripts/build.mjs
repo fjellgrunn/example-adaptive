@@ -30,7 +30,7 @@ const pages = [
     title: 'Build 84',
     topic: 'Read provider',
     question:
-      'Which tests failed? Follow three platforms as their reports arrive, change and disagree.',
+      'Check the failure count and IDs at the requested revision of each platform. Compare missing, updated and conflicting reports.',
     commands: 'npm run builds\nnpm run builds -- --count\nnpm run builds -- --memo',
     help: 'Move from step 3 to 5. Linux test 1 disappears before test 0 arrives. The count stays at two. Compare both memo settings.',
     detail: 'Provider answer',
@@ -44,7 +44,7 @@ const pages = [
     title: 'Query bench',
     topic: 'Observer + optimizer',
     question:
-      'Should we build an index for the fastest qualifying finishers? Change the workload and check the decision.',
+      'Inspect an observed PostgreSQL query. Compare the simulated cost of a scan and an index, then test result order and latency limits.',
     commands:
       'npm run plan\nnpm run plan -- wrong\n# Start local Docker Engine 28+ for the PostgreSQL capture\nnpm run observe',
     help: 'Switch to Read shape for the captured PostgreSQL query. Compare Short horizon with Repeat reads. Try Wrong order to see why matching rows alone are insufficient.',
@@ -59,7 +59,7 @@ const pages = [
     title: 'Season archive',
     topic: 'Placement',
     question:
-      'How much of a past season do you need to read? Follow a registration from SQL to object storage and back.',
+      'Read selected fields or a complete record from object storage. Compare bytes fetched, test a cache hit and restore the PostgreSQL read route.',
     commands: '# Start local Docker Engine 28+ for PostgreSQL and SeaweedFS\nnpm run archive',
     help: 'Try Read again, then Full record. Switch players to see how the size of the notes changes a full read. Try Outage and Roll back to check the revision.',
     detail: 'Read and transfer costs',
@@ -101,7 +101,7 @@ for (const [index, page] of pages.entries()) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${escape(question)}">
 <meta name="referrer" content="no-referrer">
-<title>${escape(title)} · Fjell field labs</title>
+<title>${escape(title)} · Fjell database examples</title>
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(mark)}">
 <style>${fonts.join('\n')}\n${styles}</style>
 </head>
@@ -109,11 +109,11 @@ for (const [index, page] of pages.entries()) {
 <header><div class="wrap">
  <div class="wordmark">${mark} Fjell</div>
  <nav aria-label="Sample apps">${nav}</nav>
- <a class="source" href="${repo}/tree/v0.1.0">Source <span class="out" aria-hidden="true">→</span></a>
+ <a class="source" href="${repo}/tree/docs-2026-12-27">Source <span class="out" aria-hidden="true">→</span></a>
 </div></header>
 <main id="main">
  <div class="intro">
-  <div><p class="overline">Field lab 0${index + 1} / ${topic}</p>
+  <div><p class="overline">Example 0${index + 1} / ${topic}</p>
   <h1>${title}</h1><p class="lead">${escape(question)}</p></div>
   <a class="launch" href="${guides}#${guide}">Open QuickStart <span class="out" aria-hidden="true">→</span></a>
  </div>
@@ -124,14 +124,14 @@ for (const [index, page] of pages.entries()) {
  <details><summary>Run this example locally</summary>
   <p>${escape(help)}</p>
   <p>Use Git, Node.js 22.14+ or 24 and npm 10 or 11. The database exercises also require Bash, curl and local Docker Engine 28+.</p>
-  <pre>git clone --branch v0.1.0 --depth 1 ${repo}.git
+  <pre>git clone --branch docs-2026-12-27 --depth 1 ${repo}.git
 cd example-adaptive
 npm ci --ignore-scripts
 ${escape(commands)}</pre>
-  <p><a href="${repo}/tree/v0.1.0/docs">All four guides on GitHub</a>${id === 'queries' ? ` · <a href="${guides}#observe">Observe a read</a>` : ''}</p>
+  <p><a href="${repo}/tree/docs-2026-12-27/docs">All four guides on GitHub</a>${id === 'queries' ? ` · <a href="${guides}#observe">Observe a read</a>` : ''}</p>
  </details>
 </main>
-<footer><span>Fjell · Recorded example · Synthetic data · Runs offline</span><a href="${repo}/releases/tag/v0.1.0">Download all apps <span class="out" aria-hidden="true">→</span></a></footer>
+<footer><span>Fjell · Recorded example · Synthetic data · Runs offline</span><a href="${repo}/releases/tag/docs-2026-12-27">Download all apps <span class="out" aria-hidden="true">→</span></a></footer>
 <script type="text/plain" id="font-licenses">${license.join('\n')}</script>
 <script>${script}</script>
 </body>
