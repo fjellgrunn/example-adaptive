@@ -1,6 +1,6 @@
-# 1 · Confirm failures across three owners
+# 1 · Check exact revisions across three sources
 
-**About 3 minutes.** A release engineer sees three failures on Build 84. Should the dashboard confirm that number? Follow one count through late messages, a correction and a disagreement.
+Compare observed and confirmed failure counts for Build 84. Read the result at a required revision of each source, request missing IDs and reject conflicting reports.
 
 [Open Build 84](https://getfjell.com/adaptive/builds/index.html) or extract the [offline apps](https://github.com/fjellgrunn/example-adaptive/releases/download/v0.1.0/fjell-adaptive-apps-0.1.0.zip) and open `apps/builds/index.html`. For the live Node.js program, [install the locked dependencies](../README.md#run-the-programs) once. No database is needed.
 
@@ -10,7 +10,7 @@
 npm run builds
 ```
 
-Linux, macOS and Windows each own three different tests numbered 0–2. The host asks for Linux revision 2, macOS revision 2 and Windows revision 1. The first two reports are old and the third is missing. **Three observed** is useful context. The confirmed count is `null`. Keep it pending.
+Linux, macOS and Windows each own three different tests numbered 0–2. The host asks for Linux revision 2, macOS revision 2 and Windows revision 1. The first two reports are old and the third is missing. The observed count is `3`. The confirmed count is `null` until the provider receives all three revisions.
 
 In [the program](../programs/builds.mjs), the host creates a provider for one authorized scope. The transport supplies the issuer separately from the message’s shard claim. A live service must authenticate the sender, check the build and visibility of every record, and check the current grant on reads. The demo scripts those trusted channels and a revocable grant.
 
@@ -31,9 +31,11 @@ node programs/builds.mjs --json
 
 Select **Count arrives** in the browser. The total is now **2 of 9**. Linux supplies test 1, while macOS has only supplied a count. Toggle **Count only** to see the same count without an `ids` property. An empty ID list would mean complete detail with zero failures. Choose **Test IDs** and **IDs arrive**. Expect `[["linux",1],["mac",2]]`.
 
-## 3. Make the original conclusion wrong
+<a id="3-make-the-original-conclusion-wrong"></a>
 
-Choose **New revision** and then **Correction**. Linux revision 3 initially withdraws support for test 1. When detail arrives, Linux test **0** replaces it. The macOS result survives. The older messages in the same delivery cannot revive Linux test 1.
+## 3. Check ID invalidation at a new revision
+
+Choose **New revision** and then **Correction**. Linux revision 3 initially withdraws support for test 1. When detail arrives, Linux test **0** replaces it. The macOS result stays valid. Replayed older messages cannot restore Linux test 1.
 
 | Step | Confirmed | Supported failure IDs |
 | --- | --- | --- |

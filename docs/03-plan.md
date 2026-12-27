@@ -1,6 +1,6 @@
-# 3 · Decide whether to build an index
+# 3 · Compare the cost of a scan and an index
 
-**About 4 minutes.** A race organizer wants to show the two fastest qualifying finishers per team. Four of five meet the 300-second minimum on each team. Use the same query shape to find out when an index earns back its cost and when the planner must decline it.
+Run a dry comparison using the PostgreSQL query from guide 2. Change the expected read count and check the effects of index construction, incorrect result order and slow reads.
 
 [Open Query bench](https://getfjell.com/adaptive/queries/index.html) or use the [Node.js setup](../README.md#run-the-programs). This exercise works without Docker. It uses a [recorded PostgreSQL shape](../fixtures/observation.json), a real dry-run optimizer and deliberately simulated trial times. No index is created.
 
@@ -29,18 +29,20 @@ const trace = await planner.step(scope, 1, window, lab)
 const suggestion = planner.proposal()
 ```
 
-Here `lab` is a teaching harness. It constructs ordered answers from separate teams 8–15 and uses fixed costs for two candidate plans. The actual database query in [QuickStart 2](02-observe.md) observes teams 0–7. To evaluate a real index, use authorized isolated copies and time both implementations independently with matching inputs.
+The `lab` function uses separate records with `teamId` values 8–15 and fixed costs for two candidate plans. The PostgreSQL query in [QuickStart 2](02-observe.md) observes IDs 0–7. To evaluate a real index, use authorized isolated copies and time both implementations independently with matching inputs.
 
-## 3. Break the apparent winner
+<a id="3-break-the-apparent-winner"></a>
+
+## 3. Reject incorrect ordering and excessive latency
 
 ```sh
 npm run plan -- wrong
 npm run plan -- slow
 ```
 
-- **Wrong order** returns team 10’s results as 380 seconds then 340 seconds. The original returns 340 then 380. Expect `abort · parity`. Reordering a page changes the answer.
-- **Slow tail** inserts a single 41 ms sample for each candidate. Both means still look good. The sample p99 exceeds the 25 ms limit, so both trials show `regression` and the planner abstains.
+- **Wrong order** returns the rows for `teamId = 10` as 380 seconds then 340 seconds. The original returns 340 then 380. Expect `abort · parity`. Reordering a page changes the answer.
+- **Slow tail** inserts a single 41 ms sample for each candidate. Both plans still reduce mean latency. The sample p99 exceeds the 25 ms limit, so both trials show `regression` and the planner abstains.
 
-`npm run plan` runs all five scenarios from fresh state. The p99 here is a teaching statistic from eight pairs. Use representative measurements, including writes and maintenance costs, before making an operational decision.
+`npm run plan` runs all five scenarios from fresh state. This sample estimates p99 from only eight pairs. Use representative measurements, including writes and maintenance costs, before making an operational decision.
 
-[← Observe a read](02-observe.md) · [Move a season and roll back →](04-archive.md)
+[← Observe a read](02-observe.md) · [Read an archive and roll back →](04-archive.md)
